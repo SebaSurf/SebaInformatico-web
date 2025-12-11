@@ -1,13 +1,272 @@
-body {
+/* Reset básico */
+* {
+  box-sizing: border-box;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #1a2440 0, #050816 55%, #02040a 100%);
+  color: #f5f7ff;
+}
+
+/* Layout general */
+.app {
+  min-height: 100vh;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 5vw;
+  backdrop-filter: blur(15px);
+  background: linear-gradient(
+    90deg,
+    rgba(0, 255, 255, 0.08),
+    rgba(0, 255, 136, 0.05)
+  );
+  border-bottom: 1px solid rgba(0, 255, 255, 0.15);
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.logo span {
+  color: #00f7ff;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+}
+
+.nav-links a {
+  color: #e8f4ff;
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 0.15rem;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00f7ff, #00ff88);
+  transition: width 0.2s ease-out;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* HERO */
+.hero {
+  padding: 2.5rem 5vw 3rem;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-text h1 {
+  font-size: clamp(2.2rem, 3vw, 3rem);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  max-width: 32rem;
+  margin-bottom: 1rem;
+  color: #c9d9ff;
+}
+
+.hero-cta {
+  margin-bottom: 1.5rem;
+  font-size: 0.98rem;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid #00ff88;
+  text-decoration: none;
+  color: #02040a;
+  font-weight: 600;
+  background: linear-gradient(135deg, #00ff88, #00f7ff);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.35);
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.55);
+}
+
+/* BANNER */
+.hero-banner-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-banner {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 24px;
+  border: 1px solid rgba(0, 255, 255, 0.35);
+  box-shadow:
+    0 0 22px rgba(0, 255, 255, 0.35),
+    0 0 60px rgba(0, 255, 136, 0.15);
+  object-fit: cover;
+}
+
+/* SECCIONES */
+.section {
+  padding: 2.5rem 5vw;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #e9f4ff;
+}
+
+.section-box {
+  border-radius: 20px;
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  background: radial-gradient(circle at top left, #101530 0, #050816 55%);
+  padding: 1.8rem 1.5rem 2rem;
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.6);
+}
+
+.section-intro {
+  font-size: 0.98rem;
+  color: #d0ddff;
+  margin-bottom: 1.5rem;
+}
+
+/* CARDS */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.2rem;
+}
+
+.card {
+  padding: 1.1rem 1.1rem 1.2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 255, 136, 0.2);
+  background: radial-gradient(circle at top, #151b35 0, #050816 60%);
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.55);
+}
+
+.card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.55rem;
+  color: #eaf6ff;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: #c4d4ff;
+}
+
+/* CONTACTO */
+.contacto-box {
+  margin-top: 0.5rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.3rem;
+}
+
+.contact-card {
+  display: block;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border-radius: 18px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+}
+
+.contact-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.contact-main {
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.contact-card p {
+  font-size: 0.9rem;
+}
+
+/* Verde WhatsApp */
+.whatsapp-card {
+  background: linear-gradient(140deg, #25d366, #128c7e);
+  color: #f5fffb;
+  box-shadow: 0 0 22px rgba(37, 211, 102, 0.5);
+}
+
+/* Correo verde-azul */
+.email-card {
+  background: linear-gradient(140deg, #00bcd4, #0066ff);
+  color: #f5f9ff;
+  box-shadow: 0 0 22px rgba(0, 188, 212, 0.5);
+}
+
+.contact-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+}
+
+/* FOOTER */
+.footer {
+  border-top: 1px solid rgba(0, 255, 255, 0.1);
+  padding: 1rem 5vw;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #a4b1d8;
+  background: #02040a;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    gap: 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .hero {
+    padding-top: 1.5rem;
+  }
 }
