@@ -1,30 +1,42 @@
 // src/App.js
 import React, { useState } from "react";
 import "./App.css";
-import bannerImg from "./assets/banner-sebainformatico.jpg"; // 👈 tu tarjeta
+import bannerImg from "./assets/banner-sebainformatico.png"; // tu tarjeta
 
 function App() {
-  const [isModalOpen, setIsModalOpen] = useState(false); // 👈 estado modal
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false); // ✅ menú móvil
 
   const whatsappLink =
-    "https://wa.me/56955348010?text=Hola%20Sebasti%C3%A1n,%20necesito%20soporte%20t%C3%A9cnico%20o%20dise%C3%B1o%20gr%C3%A1fico.";
-  const emailLink =
-    "mailto:sebastian.valenzuela.fsurf@gmail.com?subject=Consulta%20soporte%20Sebainformatico&body=Hola%20Sebasti%C3%A1n,";
+    "https://wa.me/56955348010?text=Hola%20Sebasti%C3%A1n,%20me%20gustar%C3%ADa%20cotizar%20un%20servicio%20(Soporte%20T%C3%A9cnico%2FImpresi%C3%B3n%203D%2FDise%C3%B1o%2FC%C3%A1maras%20360%C2%B0).";
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <div className="app">
       {/* NAVBAR */}
       <nav className="nav">
         <div className="nav-logo">🧑‍💻 SebaInformático</div>
-        <div className="nav-links">
-          <a href="#inicio">Inicio</a>
-          <a href="#servicios">Servicios</a>
-          <a href="#diseno">Diseño Gráfico</a>
-          <a href="#camaras">Cámaras 360°</a>
-          <a href="#contacto">Contacto</a>
+
+        {/* ✅ BOTÓN MENÚ MÓVIL */}
+        <button
+          className="nav-toggle"
+          onClick={() => setMenuOpen((v) => !v)}
+          aria-label="Abrir menú"
+        >
+          ☰
+        </button>
+
+        <div className={`nav-links ${menuOpen ? "open" : ""}`}>
+          <a href="#inicio" onClick={closeMenu}>Inicio</a>
+          <a href="#servicios" onClick={closeMenu}>Servicios</a>
+          <a href="#diseno" onClick={closeMenu}>Diseño</a>
+          <a href="#camaras" onClick={closeMenu}>Cámaras 360°</a>
+          <a href="#impresion3d" onClick={closeMenu}>Impresión 3D</a>
+          <a href="#contacto" onClick={closeMenu}>Contacto</a>
         </div>
       </nav>
 
@@ -34,9 +46,11 @@ function App() {
           <div className="hero-text">
             <h1>Servicio Técnico Informático 💻⚡</h1>
             <p>
-              Formateo, instalación, diagnósticos, diseño gráfico y cámaras 360°. 
-              Atención cercana, explicación clara y soporte confiable para ti o tu empresa.
+              Soporte técnico profesional con enfoque en seguridad, rendimiento y
+              buenas prácticas. Diagnóstico claro, solución eficiente y atención
+              cercana para hogar o emprendimientos.
             </p>
+
             <div className="hero-buttons">
               <a
                 href={whatsappLink}
@@ -44,15 +58,20 @@ function App() {
                 rel="noreferrer"
                 className="btn btn-whatsapp"
               >
-                💬 Escríbeme por WhatsApp
+                💬 WhatsApp (solo texto)
               </a>
               <a href="#servicios" className="btn btn-secondary">
                 🔧 Ver servicios
               </a>
             </div>
+
             <p className="hero-location">
-              📍 Asistencia presencial en Santiago – Pudahuel  
-              🌐 soporte online a todo Chile
+              📍 Asistencia presencial en Santiago – Pudahuel <br />
+              🌐 Soporte online a todo Chile
+            </p>
+
+            <p className="hero-location" style={{ marginTop: 10 }}>
+              🛡️ Estilo de trabajo: orden, respaldo, privacidad y seguridad digital.
             </p>
           </div>
 
@@ -60,7 +79,7 @@ function App() {
           <div className="hero-image-wrapper">
             <img
               src={bannerImg}
-              alt="Tarjeta de presentación Sebainformatico"
+              alt="Tarjeta de presentación SebaInformatico"
               className="hero-image"
               onClick={openModal}
             />
@@ -69,111 +88,174 @@ function App() {
         </div>
       </header>
 
-      {/* SECCIÓN SERVICIOS TÉCNICOS */}
+      {/* SERVICIOS TÉCNICOS */}
       <section id="servicios" className="section">
         <h2 className="section-title">Servicios Técnicos 🛠️</h2>
         <p className="section-subtitle">
-          Todo lo esencial para que tu computador quede rápido, limpio y listo para trabajar.
+          Servicios esenciales para que tu computador quede rápido, estable y seguro.
         </p>
+
         <div className="cards-grid">
           <div className="card neon-card">
-            <h3>Formateo de Computadores y Laptops 💾</h3>
+            <h3>Formateo y Reinstalación (Windows / Mac) 💾</h3>
             <p>
-              Instalación limpia del sistema operativo, respaldo básico (si es posible) y equipo optimizado
-              para un mejor rendimiento.
+              Instalación limpia del sistema, configuración inicial, drivers y
+              optimización. Siempre priorizando respaldo y orden.
             </p>
           </div>
+
           <div className="card neon-card">
-            <h3>Cambio de Discos (SSD / HDD) ⚙️</h3>
+            <h3>Cambio de Disco (SSD / HDD) ⚙️</h3>
             <p>
-              Migración desde disco duro lento a SSD para que el equipo encienda mucho más rápido y se
-              sienta como nuevo.
+              Migración a SSD para mejorar velocidad de arranque y rendimiento.
+              Ideal para “revivir” notebooks lentos.
             </p>
           </div>
-          <div className="card neon-card">
-            <h3>Instalación de Programas 🧩</h3>
-            <p>
-              Office, navegadores, herramientas de trabajo, aplicaciones de estudio y programas esenciales
-              para tu día a día.
-            </p>
-          </div>
+
           <div className="card neon-card">
             <h3>Ampliación de Memoria RAM 🧠</h3>
             <p>
-              Análisis de compatibilidad y ampliación de RAM para mejorar rendimiento en multitarea y juegos
-              ligeros.
+              Revisión de compatibilidad + instalación. Mejora multitarea, estudio
+              y trabajo diario.
             </p>
           </div>
+
           <div className="card neon-card">
-            <h3>Limpieza de Virus y Optimización 🦠</h3>
+            <h3>Instalación de Programas 🧩</h3>
             <p>
-              Eliminación de malware, ventanas molestas y programas innecesarios. Equipo más seguro y fluido.
+              Office, navegador, herramientas de estudio, apps laborales y software
+              necesario para tu día a día.
+            </p>
+          </div>
+
+          <div className="card neon-card">
+            <h3>Limpieza de Virus + Optimización 🦠</h3>
+            <p>
+              Eliminación de malware, adware y basura. Ajustes para mejorar seguridad
+              y estabilidad del sistema.
+            </p>
+          </div>
+
+          <div className="card neon-card">
+            <h3>Recuperación de Archivos 📂</h3>
+            <p>
+              Análisis de HDD/SSD para recuperar documentos y fotos cuando el equipo
+              falla o no inicia (según estado del disco).
+            </p>
+          </div>
+
+          <div className="card neon-card">
+            <h3>Armado de Equipos a Medida 🧱</h3>
+            <p>
+              Selección de componentes según tu presupuesto y necesidades (hogar,
+              estudio, trabajo o juegos ligeros).
+            </p>
+          </div>
+
+          <div className="card neon-card">
+            <h3>Soporte Presencial y Online 🧑‍💻</h3>
+            <p>
+              Asesorías, instalaciones, configuración y soporte IT. Explicación clara
+              y guía paso a paso.
             </p>
           </div>
         </div>
       </section>
 
-      {/* SECCIÓN DISEÑO GRÁFICO */}
+      {/* DISEÑO GRÁFICO */}
       <section id="diseno" className="section section-alt">
         <h2 className="section-title">Diseño Gráfico 🎨</h2>
         <p className="section-subtitle">
-          Imagen profesional para tu emprendimiento, con estilo moderno y claro.
+          Identidad visual moderna para tu emprendimiento: limpio, elegante y profesional.
         </p>
+
         <div className="cards-grid">
           <div className="card neon-card">
             <h3>Tarjetas de Presentación 💼</h3>
             <p>
-              Diseño de tarjetas personalizadas (como la tuya) listas para imprimir o compartir en formato
-              digital.
+              Diseños listos para imprimir o compartir digitalmente. Estilo profesional
+              y coherente con tu marca.
             </p>
           </div>
+
           <div className="card neon-card">
             <h3>Logos y Marca 🧩</h3>
             <p>
-              Creación o adaptación de logotipos, colores y estilo visual para que tu marca se vea profesional
-              y consistente.
+              Creación / mejora de logo, paleta de colores y estética visual para
+              que tu marca se vea sólida y confiable.
             </p>
           </div>
+
           <div className="card neon-card">
-            <h3>Banners y Gráficas para Web / RRSS 📱</h3>
+            <h3>Banners y Contenido para RRSS 📱</h3>
             <p>
-              Banners como el de SebaInformático, portadas para Facebook, Instagram, flyers digitales y más.
+              Portadas, flyers, publicaciones e imágenes promocionales con estilo
+              moderno (neon/cyber si quieres).
             </p>
           </div>
         </div>
       </section>
 
-      {/* SECCIÓN CÁMARAS 360° */}
+      {/* CÁMARAS 360° */}
       <section id="camaras" className="section">
         <h2 className="section-title">Cámaras de Seguridad 360° 📷🛡️</h2>
         <p className="section-subtitle">
-          Ideal para casas, departamentos pequeños u oficinas que necesitan vigilancia sencilla.
+          Instalación simple y eficiente para hogar u oficina. Configuración completa en tu celular.
         </p>
+
         <div className="cards-grid">
           <div className="card neon-card">
             <h3>Instalación de Cámaras 360°</h3>
             <p>
-              Configuración de cámaras tipo 360° con visión amplia, conexión a Wi-Fi y acceso desde tu celular.
+              Montaje + configuración Wi-Fi + pruebas en vivo. Te enseño a usar la app.
             </p>
           </div>
+
           <div className="card neon-card">
             <h3>Configuración en Celular 📲</h3>
             <p>
-              Te dejo la app instalada y configurada, con usuario y contraseña, lista para monitorear en vivo.
+              App instalada, usuario configurado, notificaciones y acceso remoto listo.
             </p>
           </div>
         </div>
       </section>
 
-      {/* CTA: ¿NECESITAS WEB / APP / DISEÑO? */}
-      <section className="section section-cta">
-        <h2 className="section-title">¿Necesitas Web, Aplicación o Diseño? 🌐📱</h2>
+      {/* IMPRESIÓN 3D */}
+      <section id="impresion3d" className="section section-alt">
+        <h2 className="section-title">Impresión 3D Personalizada 🖨️✨</h2>
         <p className="section-subtitle">
-          También realizo desarrollo de páginas web básicas, landing para servicios y asesorías para tus ideas
-          digitales.
+          Diseño e impresión 3D a pedido: piezas útiles, decoración, llaveros y proyectos personalizados.
         </p>
+
+        <div className="cards-grid">
+          <div className="card neon-card">
+            <h3>Llaveros, Regalos y Personalizados 🎁</h3>
+            <p>
+              Nombres, logos, figuras pequeñas, accesorios y detalles para regalos o emprendimientos.
+            </p>
+          </div>
+
+          <div className="card neon-card">
+            <h3>Piezas Útiles / Repuestos 🧰</h3>
+            <p>
+              Soportes, adaptadores, repuestos simples y piezas para el hogar (según medida y material).
+            </p>
+          </div>
+
+          <div className="card neon-card">
+            <h3>Proyectos a Medida 🧠</h3>
+            <p>
+              Si tienes una idea, la conversamos y la llevamos a impresión. Trabajo con precisión y buena terminación.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="section section-cta">
+        <h2 className="section-title">¿Necesitas Web, App o Diseño? 🌐📱</h2>
         <p className="section-subtitle">
-          Cuéntame tu idea y vemos juntos la mejor solución: web, app sencilla o diseño gráfico.
+          También realizo páginas web tipo “landing” para servicios, asesorías y mejoras de presencia digital.
         </p>
         <div className="hero-buttons">
           <a
@@ -182,18 +264,18 @@ function App() {
             rel="noreferrer"
             className="btn btn-whatsapp"
           >
-            🚀 Cuéntame tu proyecto
+            🚀 Cuéntame tu idea por WhatsApp
           </a>
         </div>
       </section>
 
-      {/* CONTACTO */}
+      {/* CONTACTO (SOLO WHATSAPP) */}
       <section id="contacto" className="section section-contact">
-        <h2 className="section-title">Contacta con Nosotros 🤝</h2>
+        <h2 className="section-title">Contacto 🤝</h2>
         <p className="section-subtitle">
-          Asistencia presencial en <strong>Santiago – Pudahuel</strong>
-          <br />
-          Solo textos por WhatsApp, también respondo por correo electrónico.
+          📍 Santiago – Pudahuel (presencial) <br />
+          🌐 Online a todo Chile <br />
+          💬 <strong>Solo textos por WhatsApp</strong>
         </p>
 
         <div className="contact-grid">
@@ -210,30 +292,19 @@ function App() {
               <p>Haz clic para abrir chat (solo texto).</p>
             </div>
           </a>
-
-          <a href={emailLink} className="contact-card contact-email">
-            <span className="contact-icon">📧</span>
-            <div>
-              <h3>Correo electrónico</h3>
-              <p className="contact-main">sebastian.valenzuela.fsurf@gmail.com</p>
-              <p>Envíame los detalles de tu problema o proyecto.</p>
-            </div>
-          </a>
         </div>
       </section>
 
       <footer className="footer">
-        <p>
-          © {new Date().getFullYear()} SebaInformático — www.sebainformatico.cl
-        </p>
+        <p>© {new Date().getFullYear()} SebaInformático — www.sebainformatico.cl</p>
       </footer>
 
-      {/* MODAL DE IMAGEN EN PANTALLA COMPLETA */}
+      {/* MODAL IMAGEN */}
       {isModalOpen && (
         <div className="image-modal-overlay" onClick={closeModal}>
           <div
             className="image-modal-content"
-            onClick={(e) => e.stopPropagation()} // evita que se cierre al hacer clic en la imagen
+            onClick={(e) => e.stopPropagation()}
           >
             <button className="image-modal-close" onClick={closeModal}>
               ✖

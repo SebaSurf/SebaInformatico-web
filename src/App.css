@@ -635,4 +635,186 @@ body {
     top: 6px;
     right: 6px;
   }
+  
+}
+
+/* ======================================================
+   ✅ MEJORA MODERNA (MISMO ESTILO) — PEGAR AL FINAL
+   No rompe tu diseño, solo lo hace más pro y con luces.
+====================================================== */
+
+/* Mejor fondo con más “profundidad” */
+body {
+  background:
+    radial-gradient(900px 520px at 20% 0%, rgba(34, 211, 238, 0.16), transparent 60%),
+    radial-gradient(900px 520px at 80% 25%, rgba(99, 102, 241, 0.14), transparent 58%),
+    radial-gradient(900px 520px at 50% 100%, rgba(34, 197, 94, 0.08), transparent 55%),
+    radial-gradient(circle at top, #111827 0, #020617 50%, #000000 100%);
+}
+
+/* NAVBAR más moderno + glow suave */
+.nav {
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+  position: sticky;
+}
+
+.nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(34, 211, 238, 0.8),
+    rgba(99, 102, 241, 0.75),
+    transparent
+  );
+  filter: blur(0.2px);
+  opacity: 0.8;
+}
+
+/* Links con “pill” suave */
+.nav-links a {
+  padding: 8px 12px;
+  border-radius: 999px;
+}
+
+.nav-links a:hover {
+  background: rgba(34, 211, 238, 0.10);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.18);
+}
+
+/* HERO: título más pro */
+.hero-text h1 {
+  text-shadow:
+    0 0 14px rgba(56, 189, 248, 0.55),
+    0 0 40px rgba(99, 102, 241, 0.22);
+}
+
+/* Imagen: borde “glow” más elegante */
+.hero-image-wrapper {
+  position: relative;
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.18);
+}
+
+.hero-image-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 1.35rem;
+  background: linear-gradient(135deg,
+    rgba(34, 211, 238, 0.35),
+    rgba(99, 102, 241, 0.28),
+    rgba(34, 197, 94, 0.12)
+  );
+  filter: blur(18px);
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.hero-image-wrapper > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Botones: efecto “glass” suave */
+.btn {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(10px);
+}
+
+.btn:hover {
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+}
+
+/* Cards: más modernas (hover con profundidad) */
+.card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow:
+    0 0 22px rgba(56, 189, 248, 0.14),
+    0 20px 55px rgba(0, 0, 0, 0.45);
+}
+
+/* Neon-card con brillo más suave (menos agresivo) */
+.neon-card {
+  animation: neonPulse 7s infinite alternate;
+}
+
+/* Contacto WhatsApp más “premium” */
+.contact-whatsapp {
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.18);
+}
+
+.contact-whatsapp:hover {
+  box-shadow:
+    0 0 22px rgba(34, 197, 94, 0.75),
+    0 0 50px rgba(34, 197, 94, 0.18);
+}
+
+/* Modal más elegante */
+.image-modal-content {
+  background: radial-gradient(circle at top, rgba(34, 211, 238, 0.20), #020617);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.image-modal-close {
+  background: rgba(2, 6, 23, 0.85);
+}
+
+/* ======================================================
+   ✅ RESPONSIVE MÁS PRO (sin romper tu diseño)
+====================================================== */
+
+/* Tablet: mejor aire */
+@media (max-width: 900px) {
+  .nav {
+    padding: 0.8rem 1.4rem;
+  }
+
+  .hero {
+    padding: 2.6rem 1.4rem 3.2rem;
+  }
+
+  .section {
+    padding: 2.6rem 1.4rem;
+  }
+}
+
+/* Móvil: botones siempre cómodos y legibles */
+@media (max-width: 640px) {
+  .nav-logo {
+    font-size: 1rem;
+  }
+
+  .nav-links a {
+    font-size: 0.95rem;
+    padding: 10px 12px;
+  }
+
+  .hero-text p {
+    font-size: 0.98rem;
+  }
+
+  .btn {
+    padding: 0.85rem 1.1rem;
+  }
+
+  .card {
+    padding: 1.15rem 1.1rem 1.25rem;
+  }
+
+  .section-title {
+    font-size: 1.45rem;
+  }
 }
