@@ -1,7 +1,7 @@
 // src/App.js
 import React, { useState } from "react";
 import "./App.css";
-import bannerImg from "./assets/banner-sebainformatico.png"; // tu tarjeta
+import bannerImg from "./assets/banner-sebainformatico.jpeg"; // tu tarjeta
 
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
